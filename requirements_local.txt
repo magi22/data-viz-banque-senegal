@@ -1,0 +1,11 @@
+# Packages pour le pipeline local (scraping, OCR, nettoyage, tests)
+# Ne pas déployer sur Render
+-r requirements.txt
+openpyxl==3.1.4
+requests==2.32.3
+beautifulsoup4==4.12.3
+pdfplumber==0.11.1
+pytesseract==0.3.10
+pdf2image==1.17.0
+Pillow==10.3.0
+pytest==8.3.2
