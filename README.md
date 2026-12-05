@@ -45,6 +45,15 @@ python app.py
 
 Puis ouvrir <http://localhost:5000> (page d'accueil) ou <http://localhost:5000/bancaire/> (tableau de bord).
 
+La chaîne, en un coup d'œil :
+
+```
+scraping_bceao.py → rapport BCEAO 2022 (PDF) → ocr_pdf.py ─┐
+BASE_SENEGAL2.xlsx (2015–2020) ────────────────────────────┴→ nettoyage.py → data/banques_clean.csv
+data/banques_clean.csv → mongodb_loader.py → MongoDB (facultatif)
+tableau de bord (dashboard.py, servi par app.py) : lit MongoDB, sinon data/banques_clean.csv
+```
+
 Pour rejouer toute la chaîne de traitement (il faut aussi installer Tesseract OCR) :
 
 ```bash
