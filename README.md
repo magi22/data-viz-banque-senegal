@@ -31,7 +31,7 @@ Certains indicateurs (produit net bancaire, résultat net, ROA…) ne sont pas r
 
 - **Application** : Flask, Dash, Dash Bootstrap Components, Plotly
 - **Données** : pandas, openpyxl, MongoDB (pymongo), ReportLab pour le PDF
-- **Pipeline local** : requests et BeautifulSoup (téléchargement), pdfplumber, pytesseract et pdf2image (extraction du PDF), pytest (tests)
+- **Pipeline local** : requests et BeautifulSoup (téléchargement), pdfplumber, PyPDF2, pytesseract et pdf2image (extraction du PDF), pytest (tests)
 - **Déploiement** : gunicorn, configuration Render (`Procfile`, `render.yaml`)
 
 ## Lancer le projet
@@ -98,7 +98,7 @@ Projet de Mario-Giovani ADUAYI-AKUE (Phlorisse) — [GitHub](https://github.com/
 
 **Banking positioning in Senegal** is an interactive dashboard (Flask, Dash, Plotly) built on BCEAO reports.
 
-A small pipeline downloads the BCEAO report (PDF), extracts its tables (pdfplumber, OCR), merges them with a 2015–2020 base file, cleans the data and computes ratios (ROA, cost-to-income, loan-to-deposit, solvency) and a global positioning score. The result, `data/banques_clean.csv`, covers 180 bank-year rows from 2015 to 2022. The dashboard reads MongoDB first and falls back to this CSV.
+A small pipeline downloads the BCEAO report (PDF), extracts its tables (pdfplumber, PyPDF2, OCR), merges them with a 2015–2020 base file, cleans the data and computes ratios (ROA, cost-to-income, loan-to-deposit, solvency) and a global positioning score. The result, `data/banques_clean.csv`, covers 180 bank-year rows from 2015 to 2022. The dashboard reads MongoDB first and falls back to this CSV.
 
 Three tabs: overview (ranking, market share by group, trends, ROA distribution), in-depth analysis (ROA vs cost-to-income scatter, balance-sheet treemap, map of Greater Dakar branches, global score) and a data table. It also exports a PDF report per bank and accepts `.xlsx`/`.csv` uploads.
 
