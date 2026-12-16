@@ -1,6 +1,6 @@
 """
 Tests unitaires simples pour vérifier l'intégrité des données.
-Lancement : python -m pytest tests/test_donnees.py -v
+Lancement : python -m pytest test_donnees.py -v
 """
 
 import os
@@ -86,7 +86,7 @@ def test_calcul_roa(df):
     if "roa" not in df.columns or "resultat_net" not in df.columns or "bilan" not in df.columns:
         pytest.skip("Colonnes roa/resultat_net/bilan non disponibles")
 
-    mask = df["bilan"].notna() & df["resultat_net"].notna() & df["bilan"] > 0
+    mask = df["bilan"].notna() & df["resultat_net"].notna() & (df["bilan"] > 0)
     roa_calcule = (df.loc[mask, "resultat_net"] / df.loc[mask, "bilan"] * 100).round(2)
     roa_stocke = df.loc[mask, "roa"].round(2)
 
